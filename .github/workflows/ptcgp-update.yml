@@ -1,0 +1,30 @@
+name: PTCGP 服务器 IP 列表更新
+
+on:
+  schedule:
+    - cron: "20 20 * * *" # UTC 20:20 = 北京时间每天 04:20
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 生成 PTCGP.yaml
+        run: python3 scripts/generate_ptcgp.py
+
+      - name: 提交（有变更时）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- Clash/Ruleset/PTCGP.yaml; then
+            echo "IP 列表无变化，跳过提交"
+          else
+            git add Clash/Ruleset/PTCGP.yaml
+            git commit -m "auto: 更新 PTCGP 对战服务器 IP 列表 ($(date -u +%F))"
+            git push
+          fi
