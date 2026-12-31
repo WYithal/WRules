@@ -1,6 +1,6 @@
 # PTCGP 对战服务器（Google Cloud us-central1 裸 IP，无域名/SNI）：直连，避免命中 MATCH -> Final 走代理
 # 由 GitHub Actions (scripts/generate_ptcgp.py) 自动生成，勿手改
-# 数据源 cloud.json syncToken=1798574990770 creationTime=2026-12-29T12:09:50.77084
+# 数据源 cloud.json syncToken=1798661605747 creationTime=2026-12-30T12:13:25.747762
 payload:
   - 104.154.113.0/24
   - 104.154.114.0/23
